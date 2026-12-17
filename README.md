@@ -5,8 +5,6 @@ kültüre uygun Türkçe büyük/küçük harf, slug üretme, sayıyı ve paray�
 
 *A C# library for Turkey-specific tasks: Turkish ID and IBAN validation, Turkish casing, slugs and number-to-words.*
 
-Bu proje .NET/C# öğrenmek için adım adım geliştiriliyor.
-
 ## Modüller
 
 | Namespace | İçerik | Durum |
