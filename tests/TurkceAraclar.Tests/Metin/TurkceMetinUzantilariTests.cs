@@ -47,6 +47,41 @@ public class TurkceMetinUzantilariTests
         Assert.Throws<ArgumentNullException>(() => ((string)null!).BasHarfleriBuyut());
     }
 
+    [Theory]
+    [InlineData("Çok Güzel Ürün!", "cok-guzel-urun")]
+    [InlineData(" Merhaba Dünya ", "merhaba-dunya")]
+    [InlineData("İĞNE ŞIŞ", "igne-sis")]
+    [InlineData("C# ve .NET 9", "c-ve-net-9")]
+    [InlineData("Ağaç---Kökü", "agac-koku")]
+    [InlineData("---", "")]
+    [InlineData("", "")]
+    public void SlugYap_Metin_UrlUyumluSlugUretir(string girdi, string beklenen)
+    {
+        Assert.Equal(beklenen, girdi.SlugYap());
+    }
+
+    [Theory]
+    [InlineData("Çok Güzel Ürün", 9, "cok-guzel")]
+    [InlineData("Çok Güzel Ürün", 4, "cok")]
+    [InlineData("Çok Güzel Ürün", 100, "cok-guzel-urun")]
+    [InlineData("Çok Güzel Ürün", 0, "")]
+    public void SlugYap_MaksimumUzunluk_KeserVeSondaTireBirakmaz(string girdi, int maksimumUzunluk, string beklenen)
+    {
+        Assert.Equal(beklenen, girdi.SlugYap(maksimumUzunluk));
+    }
+
+    [Fact]
+    public void SlugYap_NegatifMaksimumUzunluk_ArgumentOutOfRangeExceptionFirlatir()
+    {
+        Assert.Throws<ArgumentOutOfRangeException>(() => "metin".SlugYap(-1));
+    }
+
+    [Fact]
+    public void SlugYap_Null_ArgumentNullExceptionFirlatir()
+    {
+        Assert.Throws<ArgumentNullException>(() => ((string)null!).SlugYap());
+    }
+
     [Fact]
     public void ToUpperInvariant_TurkceIHarfi_NoktasizIUretir()
     {

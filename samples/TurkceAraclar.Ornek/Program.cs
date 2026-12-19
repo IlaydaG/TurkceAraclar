@@ -10,3 +10,8 @@ Console.WriteLine($"istanbul.ToUpperInvariant() -> {"istanbul".ToUpperInvariant(
 Console.WriteLine($"istanbul.TurkceBuyukHarf()  -> {"istanbul".TurkceBuyukHarf()}");
 Console.WriteLine($"IŞIK.TurkceKucukHarf()      -> {"IŞIK".TurkceKucukHarf()}");
 Console.WriteLine($"ankara ve izmir             -> {"ankara ve izmir".BasHarfleriBuyut()}");
+
+Console.WriteLine("--- Slug ---");
+Console.WriteLine($"Çok Güzel Ürün!      -> {"Çok Güzel Ürün!".SlugYap()}");
+Console.WriteLine($"C# ve .NET 9         -> {"C# ve .NET 9".SlugYap()}");
+Console.WriteLine($"Çok Güzel Ürün (9)   -> {"Çok Güzel Ürün".SlugYap(9)}");
