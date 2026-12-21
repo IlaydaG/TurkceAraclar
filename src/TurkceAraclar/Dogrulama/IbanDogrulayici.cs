@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using System.Text;
 
 namespace TurkceAraclar.Dogrulama;
@@ -6,7 +7,7 @@ public static class IbanDogrulayici
 {
     private const int TurkiyeIbanUzunlugu = 26;
 
-    public static bool GecerliMi(string? iban)
+    public static bool GecerliMi([NotNullWhen(true)] string? iban)
     {
         if (iban is null)
         {

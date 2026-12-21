@@ -11,7 +11,7 @@ kültüre uygun Türkçe büyük/küçük harf, slug üretme, sayıyı ve paray�
 |---|---|---|
 | `TurkceAraclar.Dogrulama` | TC kimlik no, IBAN doğrulama | Hazır |
 | `TurkceAraclar.Metin` | Türkçe büyük/küçük harf, slug | Hazır |
-| `TurkceAraclar.Tipler` | `TcKimlikNo`, `Iban` değer nesneleri | Planlandı |
+| `TurkceAraclar.Tipler` | `TcKimlikNo`, `Iban` değer nesneleri | Hazır |
 | `TurkceAraclar.Sayilar` | Sayıyı ve parayı yazıya çevirme | Planlandı |
 
 ## Kullanım
@@ -19,6 +19,7 @@ kültüre uygun Türkçe büyük/küçük harf, slug üretme, sayıyı ve paray�
 ```csharp
 using TurkceAraclar.Dogrulama;
 using TurkceAraclar.Metin;
+using TurkceAraclar.Tipler;
 
 TcKimlikNoDogrulayici.GecerliMi("10000000146");             // true
 IbanDogrulayici.GecerliMi("TR33 0006 1005 1978 6457 8413 26"); // true (boşluklu ve küçük harf de olur)
@@ -30,7 +31,17 @@ IbanDogrulayici.GecerliMi("TR33 0006 1005 1978 6457 8413 26"); // true (boşlukl
 
 "Çok Güzel Ürün!".SlugYap();          // "cok-guzel-urun"
 "Çok Güzel Ürün".SlugYap(9);          // "cok-guzel"  (en fazla 9 karakter)
+
+if (TcKimlikNo.TryParse("10000000146", out var tc))
+    Console.WriteLine(tc);            // 10000000146
+
+var iban = Iban.Parse("tr330006100519786457841326"); // geçersizse FormatException
+iban.Deger;                           // "TR330006100519786457841326"
+iban.ToString();                      // "TR33 0006 1005 1978 6457 8413 26"
 ```
+
+`TcKimlikNo` ve `Iban` geçersiz bir değerle oluşturulamaz. Bir metot `string` yerine `TcKimlikNo`
+parametresi alırsa, içindeki numaranın geçerli olduğu garantidir; tekrar kontrol etmeye gerek yoktur.
 
 Neden gerekli? Türkçede `i` ile `ı`, `İ` ile `I` farklı harflerdir. Düz `ToUpper()` bilgisayarın
 dil ayarına bağlıdır ve yanlış harf üretebilir.
@@ -40,6 +51,12 @@ dil ayarına bağlıdır ve yanlış harf üretebilir.
 - **IBAN mod 97:** `BigInteger` yerine parça parça mod alma seçildi. 28 haneli sayıyı hiç oluşturmadan,
   her rakamda `kalan = (kalan * 10 + rakam) % 97` ile küçük bir `int` üzerinde çalışır; ek bellek ve
   ek bağımlılık gerektirmez.
+- **`default(TcKimlikNo)` sorunu:** `struct` olduğu için `default` yazılınca constructor çalışmadan,
+  değeri `null` olan bir nesne oluşur. Seçenekler: (a) `record class`'a geçmek, (b) `struct`'ta kalıp
+  `Deger` okunurken `null` ise exception fırlatmak, (c) riski kabul edip belgelemek. **(b) seçildi:**
+  `struct` kopyalanması ucuz ve `null` olamayan bir tip olarak kalıyor; `default` nesne sessizce yanlış
+  bir değer taşımak yerine ilk kullanımda `InvalidOperationException` ile hemen fark ediliyor.
+  (a) da sorunu tam çözmezdi, çünkü bir `class` değişkeni de `null` olabilir.
 
 ## Proje yapısı
 

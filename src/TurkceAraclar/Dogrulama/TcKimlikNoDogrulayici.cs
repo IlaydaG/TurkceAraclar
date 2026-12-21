@@ -1,8 +1,10 @@
+using System.Diagnostics.CodeAnalysis;
+
 namespace TurkceAraclar.Dogrulama;
 
 public static class TcKimlikNoDogrulayici
 {
-    public static bool GecerliMi(string? tcNo)
+    public static bool GecerliMi([NotNullWhen(true)] string? tcNo)
     {
         if (tcNo is null || tcNo.Length != 11)
         {
