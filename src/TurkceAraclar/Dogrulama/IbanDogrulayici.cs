@@ -1,0 +1,71 @@
+using System.Text;
+
+namespace TurkceAraclar.Dogrulama;
+
+public static class IbanDogrulayici
+{
+    private const int TurkiyeIbanUzunlugu = 26;
+
+    public static bool GecerliMi(string? iban)
+    {
+        if (iban is null)
+        {
+            return false;
+        }
+
+        string normal = Normallestir(iban);
+
+        if (normal.Length != TurkiyeIbanUzunlugu || !normal.StartsWith("TR", StringComparison.Ordinal))
+        {
+            return false;
+        }
+
+        for (int i = 2; i < normal.Length; i++)
+        {
+            if (!char.IsAsciiDigit(normal[i]))
+            {
+                return false;
+            }
+        }
+
+        return Mod97(normal) == 1;
+    }
+
+    internal static string Normallestir(string iban)
+    {
+        var sonuc = new StringBuilder(iban.Length);
+
+        foreach (char karakter in iban)
+        {
+            if (!char.IsWhiteSpace(karakter))
+            {
+                sonuc.Append(char.ToUpperInvariant(karakter));
+            }
+        }
+
+        return sonuc.ToString();
+    }
+
+    private static int Mod97(string iban)
+    {
+        int kalan = 0;
+
+        for (int i = 0; i < iban.Length; i++)
+        {
+            char karakter = iban[(i + 4) % iban.Length];
+
+            if (char.IsAsciiDigit(karakter))
+            {
+                kalan = (kalan * 10 + (karakter - '0')) % 97;
+            }
+            else
+            {
+                int deger = karakter - 'A' + 10;
+                kalan = (kalan * 10 + deger / 10) % 97;
+                kalan = (kalan * 10 + deger % 10) % 97;
+            }
+        }
+
+        return kalan;
+    }
+}

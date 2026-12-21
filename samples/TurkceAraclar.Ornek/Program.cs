@@ -5,6 +5,10 @@ Console.WriteLine("--- TC kimlik no ---");
 Console.WriteLine($"10000000146 -> {TcKimlikNoDogrulayici.GecerliMi("10000000146")}");
 Console.WriteLine($"10000000147 -> {TcKimlikNoDogrulayici.GecerliMi("10000000147")}");
 
+Console.WriteLine("--- IBAN ---");
+Console.WriteLine($"TR33 0006 1005 1978 6457 8413 26 -> {IbanDogrulayici.GecerliMi("TR33 0006 1005 1978 6457 8413 26")}");
+Console.WriteLine($"TR330006100519786457841327       -> {IbanDogrulayici.GecerliMi("TR330006100519786457841327")}");
+
 Console.WriteLine("--- Türkçe harf ---");
 Console.WriteLine($"istanbul.ToUpperInvariant() -> {"istanbul".ToUpperInvariant()}");
 Console.WriteLine($"istanbul.TurkceBuyukHarf()  -> {"istanbul".TurkceBuyukHarf()}");
