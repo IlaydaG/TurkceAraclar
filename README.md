@@ -14,6 +14,18 @@ kültüre uygun Türkçe büyük/küçük harf, slug üretme, sayıyı ve paray�
 | `TurkceAraclar.Tipler` | `TcKimlikNo`, `Iban` değer nesneleri | Hazır |
 | `TurkceAraclar.Sayilar` | Sayıyı ve parayı yazıya çevirme | Hazır |
 
+## Kurulum
+
+Şimdilik proje referansı olarak eklenir (NuGet paketi hazırlanıyor):
+
+```
+git clone https://github.com/IlaydaG/TurkceAraclar.git
+dotnet add <senin-projen> reference TurkceAraclar/src/TurkceAraclar
+```
+
+Tüm public metotların XML dokümantasyonu vardır; Visual Studio ve VS Code'da metodun üzerine
+gelince açıklaması ve örneği görünür.
+
 ## Kullanım
 
 ```csharp
@@ -78,4 +90,7 @@ dotnet test
 dotnet run --project samples/TurkceAraclar.Ornek
 ```
 
-Gereken: .NET SDK 8 veya üstü.
+Gereken: .NET SDK 9 veya üstü.
+
+Kök klasördeki `Directory.Build.props` tüm projelere ortak ayarları uygular: nullable reference
+types açık ve uyarılar hata sayılır (`TreatWarningsAsErrors`). Yani derleme sıfır uyarıyla bitmek zorundadır.

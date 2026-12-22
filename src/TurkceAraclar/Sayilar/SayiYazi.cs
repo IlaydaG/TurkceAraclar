@@ -1,5 +1,8 @@
 namespace TurkceAraclar.Sayilar;
 
+/// <summary>
+/// Sayıları ve para tutarlarını Türkçe yazıya çevirir.
+/// </summary>
 public static class SayiYazi
 {
     private static readonly string[] Birler =
@@ -11,6 +14,21 @@ public static class SayiYazi
     private static readonly string[] Olcekler =
         ["", "bin", "milyon", "milyar", "trilyon", "katrilyon", "kentilyon"];
 
+    /// <summary>
+    /// Bir tam sayıyı Türkçe yazıya çevirir.
+    /// </summary>
+    /// <remarks>
+    /// <see cref="long"/> aralığının tamamını destekler (<see cref="long.MinValue"/> dahil).
+    /// Negatif sayılar "eksi" ile başlar.
+    /// </remarks>
+    /// <param name="sayi">Çevrilecek sayı.</param>
+    /// <returns>Kelimeler arasında tek boşluk olan Türkçe yazı.</returns>
+    /// <example>
+    /// <code>
+    /// SayiYazi.Cevir(1250);  // "bin iki yüz elli"
+    /// SayiYazi.Cevir(-5);    // "eksi beş"
+    /// </code>
+    /// </example>
     public static string Cevir(long sayi)
     {
         if (sayi == 0)
@@ -60,6 +78,19 @@ public static class SayiYazi
         return string.Join(" ", kelimeler);
     }
 
+    /// <summary>
+    /// Bir para tutarını lira ve kuruş olarak Türkçe yazıya çevirir.
+    /// </summary>
+    /// <remarks>
+    /// Kuruş 2 haneye yuvarlanır (5 ve üstü yukarı). Lira 0 ise yalnızca kuruş, kuruş 0 ise
+    /// yalnızca lira yazılır; ikisi de 0 ise "sıfır lira" döner.
+    /// </remarks>
+    /// <param name="tutar">Çevrilecek tutar. Negatif olamaz.</param>
+    /// <returns>Örneğin "on iki lira elli kuruş".</returns>
+    /// <exception cref="ArgumentOutOfRangeException"><paramref name="tutar"/> negatifse.</exception>
+    /// <example>
+    /// <code>SayiYazi.ParaCevir(12.50m); // "on iki lira elli kuruş"</code>
+    /// </example>
     public static string ParaCevir(decimal tutar)
     {
         ArgumentOutOfRangeException.ThrowIfNegative(tutar);

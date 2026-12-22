@@ -2,8 +2,23 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace TurkceAraclar.Dogrulama;
 
+/// <summary>
+/// T.C. kimlik numarası doğrulama işlemleri.
+/// </summary>
 public static class TcKimlikNoDogrulayici
 {
+    /// <summary>
+    /// Verilen metnin geçerli bir TC kimlik numarası olup olmadığını kontrol eder.
+    /// </summary>
+    /// <remarks>
+    /// 11 haneli olmalı, yalnızca rakam içermeli, 0 ile başlamamalı; 10. ve 11. haneler
+    /// kontrol hanesi kurallarına uymalıdır. Boşluk ve başka karakterler kabul edilmez.
+    /// </remarks>
+    /// <param name="tcNo">Kontrol edilecek numara. <c>null</c> olabilir.</param>
+    /// <returns>Geçerliyse <c>true</c>, değilse (veya <c>null</c> ise) <c>false</c>.</returns>
+    /// <example>
+    /// <code>TcKimlikNoDogrulayici.GecerliMi("10000000146"); // true</code>
+    /// </example>
     public static bool GecerliMi([NotNullWhen(true)] string? tcNo)
     {
         if (tcNo is null || tcNo.Length != 11)

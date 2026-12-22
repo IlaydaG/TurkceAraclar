@@ -3,10 +3,25 @@ using System.Text;
 
 namespace TurkceAraclar.Dogrulama;
 
+/// <summary>
+/// Türkiye IBAN doğrulama işlemleri.
+/// </summary>
 public static class IbanDogrulayici
 {
     private const int TurkiyeIbanUzunlugu = 26;
 
+    /// <summary>
+    /// Verilen metnin geçerli bir Türkiye IBAN'ı olup olmadığını kontrol eder.
+    /// </summary>
+    /// <remarks>
+    /// Boşluklar yok sayılır, küçük harf kabul edilir. "TR" ile başlamalı, 26 karakter olmalı
+    /// ve mod 97 kontrolünden geçmelidir.
+    /// </remarks>
+    /// <param name="iban">Kontrol edilecek IBAN. <c>null</c> olabilir.</param>
+    /// <returns>Geçerliyse <c>true</c>, değilse (veya <c>null</c> ise) <c>false</c>.</returns>
+    /// <example>
+    /// <code>IbanDogrulayici.GecerliMi("TR33 0006 1005 1978 6457 8413 26"); // true</code>
+    /// </example>
     public static bool GecerliMi([NotNullWhen(true)] string? iban)
     {
         if (iban is null)

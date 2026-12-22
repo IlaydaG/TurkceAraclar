@@ -3,6 +3,9 @@ using System.Text;
 
 namespace TurkceAraclar.Metin;
 
+/// <summary>
+/// <see cref="string"/> için Türkçe kurallarına uygun extension method'lar.
+/// </summary>
 public static class TurkceMetinUzantilari
 {
     private static readonly CultureInfo Turkce = CultureInfo.GetCultureInfo("tr-TR");
@@ -17,18 +20,51 @@ public static class TurkceMetinUzantilari
         ['ü'] = 'u',
     };
 
+    /// <summary>
+    /// Metni Türkçe kurallarına göre büyük harfe çevirir (i → İ, ı → I).
+    /// </summary>
+    /// <remarks>
+    /// Bilgisayarın dil ayarından bağımsızdır; her zaman tr-TR kültürünü kullanır.
+    /// </remarks>
+    /// <param name="metin">Çevrilecek metin.</param>
+    /// <returns>Büyük harfli metin.</returns>
+    /// <exception cref="ArgumentNullException"><paramref name="metin"/> <c>null</c> ise.</exception>
+    /// <example>
+    /// <code>"istanbul".TurkceBuyukHarf(); // "İSTANBUL"</code>
+    /// </example>
     public static string TurkceBuyukHarf(this string metin)
     {
         ArgumentNullException.ThrowIfNull(metin);
         return metin.ToUpper(Turkce);
     }
 
+    /// <summary>
+    /// Metni Türkçe kurallarına göre küçük harfe çevirir (I → ı, İ → i).
+    /// </summary>
+    /// <param name="metin">Çevrilecek metin.</param>
+    /// <returns>Küçük harfli metin.</returns>
+    /// <exception cref="ArgumentNullException"><paramref name="metin"/> <c>null</c> ise.</exception>
+    /// <example>
+    /// <code>"IŞIK".TurkceKucukHarf(); // "ışık"</code>
+    /// </example>
     public static string TurkceKucukHarf(this string metin)
     {
         ArgumentNullException.ThrowIfNull(metin);
         return metin.ToLower(Turkce);
     }
 
+    /// <summary>
+    /// Her kelimenin ilk harfini Türkçe kurallarına göre büyütür.
+    /// </summary>
+    /// <remarks>
+    /// Boşluktan sonra gelen her karakter kelime başı sayılır. Diğer harflere ve boşluklara dokunulmaz.
+    /// </remarks>
+    /// <param name="metin">Çevrilecek metin.</param>
+    /// <returns>Kelimelerinin baş harfi büyük metin.</returns>
+    /// <exception cref="ArgumentNullException"><paramref name="metin"/> <c>null</c> ise.</exception>
+    /// <example>
+    /// <code>"ankara ve izmir".BasHarfleriBuyut(); // "Ankara Ve İzmir"</code>
+    /// </example>
     public static string BasHarfleriBuyut(this string metin)
     {
         ArgumentNullException.ThrowIfNull(metin);
@@ -57,6 +93,27 @@ public static class TurkceMetinUzantilari
         return sonuc.ToString();
     }
 
+    /// <summary>
+    /// Metinden URL'de kullanılabilecek bir slug üretir.
+    /// </summary>
+    /// <remarks>
+    /// Türkçe küçük harfe çevirir, Türkçe karakterleri eşler (ç→c, ğ→g, ı→i, ö→o, ş→s, ü→u),
+    /// harf ve rakam dışındaki her şeyi tireye çevirir; art arda gelen tireleri birleştirir,
+    /// baştaki ve sondaki tireleri siler.
+    /// </remarks>
+    /// <param name="metin">Slug'a çevrilecek metin.</param>
+    /// <param name="maksimumUzunluk">
+    /// İsteğe bağlı en fazla karakter sayısı. Kesilen slug'ın sonunda tire bırakılmaz.
+    /// </param>
+    /// <returns>Yalnızca a-z, 0-9 ve tire içeren slug. Boş olabilir.</returns>
+    /// <exception cref="ArgumentNullException"><paramref name="metin"/> <c>null</c> ise.</exception>
+    /// <exception cref="ArgumentOutOfRangeException"><paramref name="maksimumUzunluk"/> negatifse.</exception>
+    /// <example>
+    /// <code>
+    /// "Çok Güzel Ürün!".SlugYap();   // "cok-guzel-urun"
+    /// "Çok Güzel Ürün".SlugYap(9);   // "cok-guzel"
+    /// </code>
+    /// </example>
     public static string SlugYap(this string metin, int? maksimumUzunluk = null)
     {
         ArgumentNullException.ThrowIfNull(metin);
