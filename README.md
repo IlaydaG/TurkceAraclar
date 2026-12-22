@@ -12,13 +12,14 @@ kültüre uygun Türkçe büyük/küçük harf, slug üretme, sayıyı ve paray�
 | `TurkceAraclar.Dogrulama` | TC kimlik no, IBAN doğrulama | Hazır |
 | `TurkceAraclar.Metin` | Türkçe büyük/küçük harf, slug | Hazır |
 | `TurkceAraclar.Tipler` | `TcKimlikNo`, `Iban` değer nesneleri | Hazır |
-| `TurkceAraclar.Sayilar` | Sayıyı ve parayı yazıya çevirme | Planlandı |
+| `TurkceAraclar.Sayilar` | Sayıyı ve parayı yazıya çevirme | Hazır |
 
 ## Kullanım
 
 ```csharp
 using TurkceAraclar.Dogrulama;
 using TurkceAraclar.Metin;
+using TurkceAraclar.Sayilar;
 using TurkceAraclar.Tipler;
 
 TcKimlikNoDogrulayici.GecerliMi("10000000146");             // true
@@ -38,6 +39,11 @@ if (TcKimlikNo.TryParse("10000000146", out var tc))
 var iban = Iban.Parse("tr330006100519786457841326"); // geçersizse FormatException
 iban.Deger;                           // "TR330006100519786457841326"
 iban.ToString();                      // "TR33 0006 1005 1978 6457 8413 26"
+
+SayiYazi.Cevir(1250);                 // "bin iki yüz elli"
+SayiYazi.Cevir(1_000_001);            // "bir milyon bir"
+SayiYazi.ParaCevir(12.50m);           // "on iki lira elli kuruş"
+SayiYazi.ParaCevir(99.995m);          // "yüz lira" (kuruş 2 haneye yuvarlanır)
 ```
 
 `TcKimlikNo` ve `Iban` geçersiz bir değerle oluşturulamaz. Bir metot `string` yerine `TcKimlikNo`

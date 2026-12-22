@@ -1,5 +1,6 @@
 ﻿using TurkceAraclar.Dogrulama;
 using TurkceAraclar.Metin;
+using TurkceAraclar.Sayilar;
 using TurkceAraclar.Tipler;
 
 Console.WriteLine("--- TC kimlik no ---");
@@ -30,3 +31,30 @@ if (TcKimlikNo.TryParse("10000000146", out var tc))
 var iban = Iban.Parse("tr330006100519786457841326");
 Console.WriteLine($"Iban.Deger -> {iban.Deger}");
 Console.WriteLine($"Iban       -> {iban}");
+
+Console.WriteLine("--- Sayı ve para yazı ---");
+Console.WriteLine($"1250   -> {SayiYazi.Cevir(1250)}");
+Console.WriteLine($"12.50m -> {SayiYazi.ParaCevir(12.50m)}");
+
+Console.WriteLine();
+Console.WriteLine("Bir tam sayı yaz, yazıya çevireyim (çıkmak için boş bırakıp Enter):");
+
+while (true)
+{
+    Console.Write("> ");
+    string? girdi = Console.ReadLine();
+
+    if (string.IsNullOrWhiteSpace(girdi))
+    {
+        break;
+    }
+
+    if (long.TryParse(girdi, out long sayi))
+    {
+        Console.WriteLine(SayiYazi.Cevir(sayi));
+    }
+    else
+    {
+        Console.WriteLine("Bu bir tam sayı değil, tekrar dene.");
+    }
+}
