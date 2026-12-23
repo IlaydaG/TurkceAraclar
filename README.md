@@ -16,12 +16,16 @@ kültüre uygun Türkçe büyük/küçük harf, slug üretme, sayıyı ve paray�
 
 ## Kurulum
 
-Şimdilik proje referansı olarak eklenir (NuGet paketi hazırlanıyor):
+Paket henüz NuGet.org'da yayınlanmadı. Yerel bir NuGet paketi olarak kullanmak için:
 
 ```
 git clone https://github.com/IlaydaG/TurkceAraclar.git
-dotnet add <senin-projen> reference TurkceAraclar/src/TurkceAraclar
+cd TurkceAraclar
+dotnet pack src/TurkceAraclar -c Release -o ./paketler
+dotnet add <senin-projen> package TurkceAraclar --source ./paketler
 ```
+
+Ya da proje referansı olarak: `dotnet add <senin-projen> reference TurkceAraclar/src/TurkceAraclar`
 
 Tüm public metotların XML dokümantasyonu vardır; Visual Studio ve VS Code'da metodun üzerine
 gelince açıklaması ve örneği görünür.
@@ -44,6 +48,7 @@ IbanDogrulayici.GecerliMi("TR33 0006 1005 1978 6457 8413 26"); // true (boşlukl
 
 "Çok Güzel Ürün!".SlugYap();          // "cok-guzel-urun"
 "Çok Güzel Ürün".SlugYap(9);          // "cok-guzel"  (en fazla 9 karakter)
+"Kâğıt Hâlâ".SlugYap();               // "kagit-hala"
 
 if (TcKimlikNo.TryParse("10000000146", out var tc))
     Console.WriteLine(tc);            // 10000000146
@@ -51,6 +56,7 @@ if (TcKimlikNo.TryParse("10000000146", out var tc))
 var iban = Iban.Parse("tr330006100519786457841326"); // geçersizse FormatException
 iban.Deger;                           // "TR330006100519786457841326"
 iban.ToString();                      // "TR33 0006 1005 1978 6457 8413 26"
+iban.BankaKodu;                       // "00061"
 
 SayiYazi.Cevir(1250);                 // "bin iki yüz elli"
 SayiYazi.Cevir(1_000_001);            // "bir milyon bir"
@@ -80,15 +86,30 @@ dil ayarına bağlıdır ve yanlış harf üretebilir.
 
 - `src/TurkceAraclar`: kütüphane (classlib)
 - `tests/TurkceAraclar.Tests`: xUnit testleri
-- `samples/TurkceAraclar.Ornek`: kütüphaneyi deneyen console uygulaması
+- `samples/TurkceAraclar.Ornek`: kütüphaneyi **NuGet paketi olarak** kullanan console uygulaması
 
 ## Derleme ve test
 
+Örnek uygulama kütüphaneyi `paketler/` klasöründeki yerel paketten alır. Bu klasör git'te yoktur,
+bu yüzden yeni klonladıysan önce paketi oluştur:
+
 ```
+dotnet pack src/TurkceAraclar -c Release -o ./paketler
 dotnet build
 dotnet test
 dotnet run --project samples/TurkceAraclar.Ornek
 ```
+
+Testler kütüphaneyi proje referansıyla kullanır; sadece test için paket gerekmez:
+`dotnet test tests/TurkceAraclar.Tests`
+
+## Versiyonlar
+
+| Versiyon | Değişiklik | Tür |
+|---|---|---|
+| 1.0.0 | İlk sürüm | |
+| 1.0.1 | Slug: şapkalı harfler (â, î, û) artık doğru eşleniyor | PATCH: hata düzeltme |
+| 1.1.0 | `Iban.BankaKodu` eklendi | MINOR: yeni özellik |
 
 Gereken: .NET SDK 9 veya üstü.
 

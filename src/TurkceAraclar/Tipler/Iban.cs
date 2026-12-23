@@ -34,6 +34,17 @@ public readonly record struct Iban : IParsable<Iban>
             "Iban oluşturulmamış (default). Parse veya TryParse kullanın.");
 
     /// <summary>
+    /// IBAN'daki 5 haneli banka kodu ("TR" ve 2 kontrol hanesinden sonraki 5 hane).
+    /// </summary>
+    /// <example>
+    /// <code>Iban.Parse("TR33 0006 1005 1978 6457 8413 26").BankaKodu; // "00061"</code>
+    /// </example>
+    /// <exception cref="InvalidOperationException">
+    /// Nesne <c>default</c> ile oluşturulmuşsa (Parse veya TryParse kullanılmamışsa).
+    /// </exception>
+    public string BankaKodu => Deger[4..9];
+
+    /// <summary>
     /// Metni <see cref="Iban"/>'a çevirir. Boşluklar ve küçük harf kabul edilir.
     /// </summary>
     /// <param name="s">Çevrilecek IBAN.</param>

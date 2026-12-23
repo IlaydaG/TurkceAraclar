@@ -54,6 +54,14 @@ public class IbanTests
     }
 
     [Fact]
+    public void BankaKodu_TrVeKontrolHanelerindenSonrakiBesHaneyiDoner()
+    {
+        Iban iban = Iban.Parse("TR33 0006 1005 1978 6457 8413 26");
+
+        Assert.Equal("00061", iban.BankaKodu);
+    }
+
+    [Fact]
     public void Default_DegerOkununca_InvalidOperationExceptionFirlatir()
     {
         Iban bos = default;

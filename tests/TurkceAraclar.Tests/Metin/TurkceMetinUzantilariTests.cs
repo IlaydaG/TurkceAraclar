@@ -55,6 +55,9 @@ public class TurkceMetinUzantilariTests
     [InlineData("Ağaç---Kökü", "agac-koku")]
     [InlineData("---", "")]
     [InlineData("", "")]
+    [InlineData("Kâğıt Hâlâ", "kagit-hala")]
+    [InlineData("Millî Takım", "milli-takim")]
+    [InlineData("Mahkûm", "mahkum")]
     public void SlugYap_Metin_UrlUyumluSlugUretir(string girdi, string beklenen)
     {
         Assert.Equal(beklenen, girdi.SlugYap());

@@ -18,6 +18,9 @@ public static class TurkceMetinUzantilari
         ['ö'] = 'o',
         ['ş'] = 's',
         ['ü'] = 'u',
+        ['â'] = 'a',
+        ['î'] = 'i',
+        ['û'] = 'u',
     };
 
     /// <summary>
@@ -97,7 +100,7 @@ public static class TurkceMetinUzantilari
     /// Metinden URL'de kullanılabilecek bir slug üretir.
     /// </summary>
     /// <remarks>
-    /// Türkçe küçük harfe çevirir, Türkçe karakterleri eşler (ç→c, ğ→g, ı→i, ö→o, ş→s, ü→u),
+    /// Türkçe küçük harfe çevirir, Türkçe karakterleri eşler (ç→c, ğ→g, ı→i, ö→o, ş→s, ü→u, â→a, î→i, û→u),
     /// harf ve rakam dışındaki her şeyi tireye çevirir; art arda gelen tireleri birleştirir,
     /// baştaki ve sondaki tireleri siler.
     /// </remarks>
